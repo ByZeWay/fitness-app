@@ -1,4 +1,3 @@
-# app/mongo_client.py - ИСПРАВЛЕННАЯ ВЕРСИЯ
 from pymongo import MongoClient
 from datetime import datetime
 import uuid
@@ -101,7 +100,7 @@ class FitnessDatabase:
     def _create_indexes(self):
         """Создание индексов"""
         try:
-            # ВАЖНО: проверяем, что коллекция не None
+            # проверяем, что коллекция не None
             if self.collection is None:
                 print("⚠️ Коллекция None, индексы не созданы")
                 return
@@ -162,7 +161,6 @@ class FitnessDatabase:
         Returns:
             str: ID сохраненной тренировки или None при ошибке
         """
-        # ИСПРАВЛЕНО: проверяем на None, а не bool()
         if self.collection is None:
             print("⚠️ MongoDB не подключена, тренировка не сохранена")
             return None
@@ -220,7 +218,7 @@ class FitnessDatabase:
         Returns:
             dict: данные тренировки или None
         """
-        # ИСПРАВЛЕНО: проверяем на None
+        # проверяем на None
         if self.collection is None:
             return None
         
@@ -248,7 +246,7 @@ class FitnessDatabase:
         Returns:
             list: список последних тренировок
         """
-        # ИСПРАВЛЕНО: проверяем на None
+        # проверяем на None
         if self.collection is None:
             return []
         
@@ -276,7 +274,7 @@ class FitnessDatabase:
         Returns:
             dict: статистика
         """
-        # ИСПРАВЛЕНО: проверяем на None
+        # проверяем на None
         if self.collection is None:
             return {}
         
@@ -334,7 +332,7 @@ class FitnessDatabase:
         Returns:
             данные в указанном формате
         """
-        # ИСПРАВЛЕНО: проверяем на None
+        # проверяем на None
         if self.collection is None:
             return None
         
@@ -364,7 +362,7 @@ class FitnessDatabase:
         Returns:
             int: количество удаленных записей
         """
-        # ИСПРАВЛЕНО: проверяем на None
+        # проверяем на None
         if self.collection is None:
             return 0
         

@@ -1,4 +1,3 @@
-# app/streamlit_app.py - БЕЗ РАЗДЕЛА УПРАВЛЕНИЯ БАЗОЙ ДАННЫХ
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -9,7 +8,6 @@ import time
 import uuid
 from datetime import datetime
 
-# Добавляем путь для импортов
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 from model import FitnessRecommender, load_categories

@@ -10,7 +10,6 @@ class FitnessRecommender:
     def __init__(self, model_path='models/fitness_model_production.joblib'):
         """Загрузка модели"""
         try:
-            # Проверяем существование файла
             if not os.path.exists(model_path):
                 raise FileNotFoundError(f"Файл модели не найден: {model_path}")
             
@@ -20,7 +19,6 @@ class FitnessRecommender:
             self.exercise_info = model_data['exercise_info']
             self.feature_names = model_data['feature_names']
             
-            # Создаем индекс для быстрого поиска
             self.feature_index = {name: idx for idx, name in enumerate(self.feature_names)}
             
             print(f"✅ Модель загружена: {len(self.exercise_info['id'])} упражнений")

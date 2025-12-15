@@ -9,7 +9,7 @@ scrape_configs:
       - targets: ['fitness-app:8000']
     scrape_interval: 10s
 
-  # Prometheus сам себя
+  # Prometheus
   - job_name: 'prometheus'
     static_configs:
       - targets: ['localhost:9090']

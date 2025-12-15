@@ -1,6 +1,4 @@
-// mongodb/init-mongo.js
 // Скрипт инициализации MongoDB при первом запуске
-
 print("🚀 Инициализация MongoDB для Fitness App...");
 
 // Создаем базу данных

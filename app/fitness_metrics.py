@@ -1,11 +1,9 @@
-# app/fitness_metrics.py
 from prometheus_client import start_http_server, Counter, Gauge, Histogram, Summary, generate_latest
 import time
 import threading
 from datetime import datetime
 import json
 
-# Создаем метрики
 RECOMMENDATION_REQUESTS = Counter(
     'fitness_recommendation_requests_total',
     'Total number of recommendation requests',
@@ -50,7 +48,7 @@ RECOMMENDATION_SIMILARITY = Summary(
     'Similarity score of recommendations'
 )
 
-# Класс для управления метриками
+
 class FitnessMetrics:
     def __init__(self, port=8000):
         self.port = port
@@ -99,7 +97,7 @@ class FitnessMetrics:
     
     def _update_active_users(self):
         """Обновление счетчика активных пользователей"""
-        cutoff = datetime.now().timestamp() - 300  # 5 минут
+        cutoff = datetime.now().timestamp() - 300 
         active_count = sum(
             1 for ts in self.user_sessions.values() 
             if ts.timestamp() > cutoff
@@ -108,7 +106,7 @@ class FitnessMetrics:
     
     def _cleanup_old_sessions(self):
         """Очистка старых сессий"""
-        cutoff = datetime.now().timestamp() - 3600  # 1 час
+        cutoff = datetime.now().timestamp() - 3600
         to_remove = [
             user_id for user_id, ts in self.user_sessions.items()
             if ts.timestamp() < cutoff
@@ -119,7 +117,6 @@ class FitnessMetrics:
     def get_metrics_info(self):
         """Информация о метриках - ИСПРАВЛЕННАЯ ВЕРСИЯ"""
         try:
-            # Получаем значения метрик безопасным способом
             metrics_info = {
                 'active_users': ACTIVE_USERS._value.get() if hasattr(ACTIVE_USERS._value, 'get') else 0,
                 'model_load_time': MODEL_LOAD_TIME._value.get() if hasattr(MODEL_LOAD_TIME._value, 'get') else 0,
@@ -144,13 +141,11 @@ class FitnessMetrics:
         """Безопасное получение значения счетчика"""
         try:
             if hasattr(counter, '_metrics'):
-                # Для счетчиков с лейблами
                 total = 0
                 for metric in counter._metrics.values():
                     total += metric._value.get()
                 return total
             elif hasattr(counter, '_value'):
-                # Для простых счетчиков
                 return counter._value.get()
             else:
                 return 0
@@ -167,5 +162,4 @@ class FitnessMetrics:
             'exports': info['total_exports']
         }
 
-# Глобальный экземпляр метрик
 metrics = FitnessMetrics()
