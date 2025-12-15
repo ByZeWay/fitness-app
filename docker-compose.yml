@@ -21,9 +21,9 @@ services:
       - fitness-network
     healthcheck:
       test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
+      interval: 20s
+      timeout: 10s
+      retries: 10
       start_period: 30s
 
   fitness-app:
