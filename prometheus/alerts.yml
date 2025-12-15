@@ -1,0 +1,79 @@
+groups:
+  - name: fitness-app-alerts
+    rules:
+      # Алерт на высокую нагрузку CPU
+      - alert: HighCPUUsage
+        expr: rate(process_cpu_seconds_total{job="fitness-app"}[5m]) * 100 > 80
+        for: 5m
+        labels:
+          severity: warning
+          service: fitness-app
+        annotations:
+          summary: "High CPU usage on fitness app"
+          description: "CPU usage is above 80% for 5 minutes on {{ $labels.instance }}"
+          
+      # Алерт на высокое потребление памяти
+      - alert: HighMemoryUsage
+        expr: process_resident_memory_bytes{job="fitness-app"} > 500 * 1024 * 1024
+        for: 5m
+        labels:
+          severity: warning
+          service: fitness-app
+        annotations:
+          summary: "High memory usage on fitness app"
+          description: "Memory usage is above 500MB on {{ $labels.instance }}"
+          
+      # Алерт на ошибки рекомендаций
+      - alert: HighRecommendationErrorRate
+        expr: rate(fitness_recommendation_requests_total{status="error"}[5m]) / rate(fitness_recommendation_requests_total[5m]) > 0.1
+        for: 2m
+        labels:
+          severity: critical
+          service: fitness-app
+        annotations:
+          summary: "High recommendation error rate"
+          description: "More than 10% of recommendation requests are failing"
+          
+      # Алерт на низкое качество тренировок
+      - alert: LowWorkoutQuality
+        expr: fitness_workout_quality_score < 0.3
+        for: 10m
+        labels:
+          severity: warning
+          service: fitness-app
+        annotations:
+          summary: "Low workout quality score"
+          description: "Workout quality score is below 0.3 for 10 minutes"
+          
+      # Алерт на медленную загрузку модели
+      - alert: SlowModelLoading
+        expr: fitness_model_load_time_seconds > 10
+        for: 5m
+        labels:
+          severity: warning
+          service: fitness-app
+        annotations:
+          summary: "Slow model loading"
+          description: "Model loading time is above 10 seconds"
+          
+      # Алерт на отсутствие активных пользователей
+      - alert: NoActiveUsers
+        expr: fitness_active_users == 0
+        for: 15m
+        labels:
+          severity: info
+          service: fitness-app
+        annotations:
+          summary: "No active users"
+          description: "No active users for 15 minutes"
+          
+      # Алерт на высокую длительность рекомендаций
+      - alert: SlowRecommendations
+        expr: histogram_quantile(0.95, rate(fitness_recommendation_duration_seconds_bucket[5m])) > 5
+        for: 5m
+        labels:
+          severity: warning
+          service: fitness-app
+        annotations:
+          summary: "Slow recommendation generation"
+          description: "95th percentile of recommendation generation time is above 5 seconds"

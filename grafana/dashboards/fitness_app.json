@@ -1,0 +1,250 @@
+{
+  "dashboard": {
+    "id": null,
+    "uid": "fitness-app-dashboard",
+    "title": "🏋️ Fitness App Monitoring",
+    "tags": ["fitness", "ml", "monitoring"],
+    "style": "dark",
+    "timezone": "browser",
+    "panels": [
+      {
+        "id": 1,
+        "title": "👥 Active Users",
+        "type": "stat",
+        "gridPos": {"h": 4, "w": 6, "x": 0, "y": 0},
+        "targets": [{
+          "expr": "fitness_active_users",
+          "legendFormat": "Active Users"
+        }],
+        "fieldConfig": {
+          "defaults": {
+            "color": {"mode": "thresholds"},
+            "thresholds": {
+              "steps": [
+                {"color": "red", "value": null},
+                {"color": "yellow", "value": 1},
+                {"color": "green", "value": 5}
+              ]
+            },
+            "mappings": [],
+            "unit": "short"
+          }
+        }
+      },
+      {
+        "id": 2,
+        "title": "📊 Recommendation Requests",
+        "type": "stat",
+        "gridPos": {"h": 4, "w": 6, "x": 6, "y": 0},
+        "targets": [{
+          "expr": "sum(rate(fitness_recommendation_requests_total[5m]))",
+          "legendFormat": "Requests/min"
+        }],
+        "fieldConfig": {
+          "defaults": {
+            "unit": "req/min",
+            "decimals": 2
+          }
+        }
+      },
+      {
+        "id": 3,
+        "title": "🎯 Recommendation Success Rate",
+        "type": "stat",
+        "gridPos": {"h": 4, "w": 6, "x": 12, "y": 0},
+        "targets": [{
+          "expr": "sum(rate(fitness_recommendation_requests_total{status=\"success\"}[5m])) / sum(rate(fitness_recommendation_requests_total[5m])) * 100",
+          "legendFormat": "Success Rate"
+        }],
+        "fieldConfig": {
+          "defaults": {
+            "unit": "percent",
+            "min": 0,
+            "max": 100,
+            "color": {"mode": "thresholds"},
+            "thresholds": {
+              "steps": [
+                {"color": "red", "value": null},
+                {"color": "yellow", "value": 90},
+                {"color": "green", "value": 95}
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": 4,
+        "title": "⏱ Recommendation Duration (95th percentile)",
+        "type": "stat",
+        "gridPos": {"h": 4, "w": 6, "x": 18, "y": 0},
+        "targets": [{
+          "expr": "histogram_quantile(0.95, rate(fitness_recommendation_duration_seconds_bucket[5m]))",
+          "legendFormat": "Duration"
+        }],
+        "fieldConfig": {
+          "defaults": {
+            "unit": "s",
+            "decimals": 2,
+            "color": {"mode": "thresholds"},
+            "thresholds": {
+              "steps": [
+                {"color": "green", "value": null},
+                {"color": "yellow", "value": 2},
+                {"color": "red", "value": 5}
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": 5,
+        "title": "📈 Recommendation Requests Over Time",
+        "type": "timeseries",
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 4},
+        "targets": [
+          {
+            "expr": "sum(rate(fitness_recommendation_requests_total[5m])) by (status)",
+            "legendFormat": "{{status}}"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "unit": "req/min",
+            "custom": {
+              "lineWidth": 2,
+              "fillOpacity": 10
+            }
+          }
+        }
+      },
+      {
+        "id": 6,
+        "title": "🏋️ Workout Generations",
+        "type": "timeseries",
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 4},
+        "targets": [
+          {
+            "expr": "sum(rate(fitness_workout_generations_total[5m])) by (num_exercises)",
+            "legendFormat": "{{num_exercises}} exercises"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "unit": "workouts/min",
+            "custom": {
+              "lineWidth": 2,
+              "fillOpacity": 10
+            }
+          }
+        }
+      },
+      {
+        "id": 7,
+        "title": "⭐ Workout Quality Score",
+        "type": "timeseries",
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 12},
+        "targets": [{
+          "expr": "fitness_workout_quality_score",
+          "legendFormat": "Quality"
+        }],
+        "fieldConfig": {
+          "defaults": {
+            "min": 0,
+            "max": 1,
+            "unit": "percentunit",
+            "color": {"mode": "continuous-BlPu"}
+          }
+        }
+      },
+      {
+        "id": 8,
+        "title": "📤 Export Requests",
+        "type": "piechart",
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 12},
+        "targets": [{
+          "expr": "sum(fitness_export_requests_total) by (format)",
+          "legendFormat": "{{format}}"
+        }],
+        "options": {
+          "pieType": "pie",
+          "displayLabels": ["name", "percent"],
+          "legend": {
+            "show": true,
+            "values": true
+          }
+        }
+      },
+      {
+        "id": 9,
+        "title": "⚡ System Metrics",
+        "type": "timeseries",
+        "gridPos": {"h": 8, "w": 24, "x": 0, "y": 20},
+        "targets": [
+          {
+            "expr": "rate(process_cpu_seconds_total{job=\"fitness-app\"}[5m]) * 100",
+            "legendFormat": "CPU %"
+          },
+          {
+            "expr": "process_resident_memory_bytes{job=\"fitness-app\"} / 1024 / 1024",
+            "legendFormat": "Memory MB"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "unit": "percent",
+            "custom": {
+              "lineWidth": 2
+            }
+          }
+        }
+      },
+      {
+        "id": 10,
+        "title": "🎯 Difficulty Distribution",
+        "type": "bargauge",
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 28},
+        "targets": [{
+          "expr": "sum(fitness_recommendation_requests_total) by (difficulty)",
+          "legendFormat": "{{difficulty}}"
+        }],
+        "options": {
+          "orientation": "horizontal",
+          "displayMode": "gradient",
+          "showUnfilled": true,
+          "minVizWidth": 0,
+          "valueName": "current"
+        }
+      },
+      {
+        "id": 11,
+        "title": "🔄 Model Load Time",
+        "type": "gauge",
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 28},
+        "targets": [{
+          "expr": "fitness_model_load_time_seconds",
+          "legendFormat": "Load Time"
+        }],
+        "fieldConfig": {
+          "defaults": {
+            "min": 0,
+            "max": 30,
+            "unit": "s",
+            "thresholds": {
+              "steps": [
+                {"color": "green", "value": null},
+                {"color": "yellow", "value": 5},
+                {"color": "red", "value": 15}
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "time": {
+      "from": "now-1h",
+      "to": "now"
+    },
+    "refresh": "30s"
+  },
+  "overwrite": true
+}
